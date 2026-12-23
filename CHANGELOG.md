@@ -2,6 +2,14 @@
 
 All notable changes to ContextRail are documented here.
 
+## 1.6.0
+
+- Added native-first guardrail discovery and project-specific security setup recommendations for coding agents.
+- Added OS-native read-only audit and human-reviewed, exact-content setup plans for native permission configurations.
+- Added capability-aware Codex configuration preparation with inherited approval policy, Claude Code native settings with Bash/PowerShell command rules, and Antigravity project permission guidance.
+- Added an optional local Git pre-push guard for main/master history rewrites and branch deletion.
+- Improved validator handling of sensitive-file paths and Windows reparse points, with cross-platform regression fixtures.
+
 ## 1.5.1
 
 - Added a recoverability-before-destruction guardrail: destructive, irreversible, or material data-loss-risk operations require a concrete recovery path appropriate to the affected asset rather than a presumed backup.

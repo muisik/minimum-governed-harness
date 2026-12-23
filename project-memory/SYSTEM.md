@@ -15,13 +15,15 @@ This repository develops, tests, documents, versions, and publishes the reusable
 - `template/handoffs/HANDOFF.md` — generic procedure for adopting external packages into local Board and Notes records.
 - `template/scripts/validate-linux.sh`, `validate-macos.sh`, and `validate-windows.ps1` — OS-native project-memory, lifecycle-compaction, and code-trace validators.
 - `template/scripts/check-coordination.sh` and `check-coordination.ps1` — advisory shared-work checks for active task ownership, branch identity, and path-scope overlap.
+- `template/scripts/check-guardrails.sh` and `check-guardrails.ps1` — read-only native security capability and candidate configuration audit with explicit runtime evidence limits.
+- `template/scripts/setup-guardrails.sh` and `setup-guardrails.ps1` — reviewable native candidate configuration plans, exact-content approved file creation, and operator-assisted fallback. `template/scripts/guardrails/` contains the candidate assets and optional Git pre-push hook.
 - `project-memory/` — ContextRail's own system model, unfinished work, durable rationale, and completion evidence.
 - `docs/` — public adoption and governance documentation, including `SAFETY-GUARDRAILS.md`.
 - `tests/fixtures/valid-trace/` — valid implementation and principal-test task trace.
 - `tests/fixtures/invalid/` — deliberately invalid memory, identity, and code-trace examples.
 - `tests/fixtures/team-coordination/` — deterministic active-task overlap and GitHub actor-mismatch examples.
 - `tests/fixtures/lifecycle-compaction/` — deterministic completed-task Notes-bloat and compact-stub examples.
-- `.github/workflows/validate-memory.yml` — Linux, macOS, and Windows contract validation, exact failure/warning assertions, coordination-check assertions, and same-version published-template drift detection.
+- `.github/workflows/validate-memory.yml` — Linux, macOS, and Windows contract validation, guardrail regression fixtures, exact failure/warning assertions, coordination-check assertions, and same-version published-template drift detection.
 - `.github/workflows/release.yml` — release-marker or manual-triggered template synchronization, archive creation, round-trip verification, checksums, manifest generation, and GitHub Release publication.
 - `muisik/contextrail-template` — clean published mirror used as the GitHub Template Repository; the historical `isikmuhamm` URL redirects to the same repository.
 - GitHub Releases — immutable version announcements and clean downloadable template archives.
@@ -97,6 +99,7 @@ This repository develops, tests, documents, versions, and publishes the reusable
 - A GitHub Release is created only after the source payload, fresh published-template clone, and extracted release ZIP compare equal.
 - Release identity, changelog section, and `.contextrail-version` identify the same semantic version.
 - Project-native tests remain authoritative for runtime behavior; ContextRail validation governs memory and pointer integrity.
+- Security adoption distinguishes capability, candidate configuration and observed runtime evidence. Existing settings remain operator-controlled; new candidates require review and exact-content approval. Routine memory validation does not run the guardrail audit.
 
 ## External Interfaces
 
@@ -112,6 +115,7 @@ This repository develops, tests, documents, versions, and publishes the reusable
 - Completion-compaction validation is structural and heuristic; it does not compare prose semantically or prove that every durable rationale item was preserved before compaction.
 - Recoverability sufficiency, material decision significance, delegated decision authority, and technical-debt rationale quality are semantic judgments. ContextRail documents these operating invariants but does not pretend to prove them with filename or keyword heuristics.
 - ContextRail does not verify that backups can actually restore successfully; project-native backup, restore, cloud, database, and operational controls remain authoritative.
+- Security candidate matching and disposable startup probes cannot establish independent enforcement. Native permissions, OS sandboxing, effective hook chains and hosted repository rules require verification in their actual runtime. Explicit required protection returns a failure without this evidence.
 - Shared-work coordination is advisory and repo-local; it does not reserve files, prevent concurrent edits, prove a GitHub account exists, or replace repository-native authorization and review controls.
 - Scope overlap is based on declared repository-relative path prefixes; it does not perform semantic code ownership or symbol-level conflict prediction.
 - ContextRail defines reuse-first decision guidance but does not perform dependency due diligence, guarantee license compatibility, or replace project-specific legal/security review.

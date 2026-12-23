@@ -1,0 +1,15 @@
+default_permissions = "contextrail"
+# Keep the operator's existing approval policy. Review it before activation.
+
+[permissions.contextrail]
+description = "ContextRail candidate: workspace with sensitive file restrictions"
+extends = ":workspace"
+
+[permissions.contextrail.filesystem.":workspace_roots"]
+".env" = "deny"
+".env.*" = "deny"
+"**/.env" = "deny"
+"**/.env.*" = "deny"
+
+[permissions.contextrail.network]
+enabled = false

@@ -6,7 +6,7 @@
 
 It gives an agent a bounded current system map, unfinished work queue, durable rationale, completion evidence, external-handoff intake, task-linked implementation trace, and operating rules for safe delegation, verification, reuse, and shared-repository coordination — without replacing the agent's native planner or turning the repository into a project-management platform.
 
-Current stable release: **v1.5.1**.
+Current source version: **v1.6.0**. Download the [latest published release](https://github.com/muisik/minimum-governed-harness/releases/latest).
 
 ## At a glance
 
@@ -18,7 +18,7 @@ project-memory/BOARD.md  -> What unfinished work exists now, and who owns it?
 project-memory/NOTES.md  -> What does the work mean, and why are decisions being made?
 project-memory/HISTORY.md-> What was completed or cancelled, and what proves it?
 handoffs/                -> How external work packages enter the governed model
-scripts/                 -> OS-native validation and shared-work coordination checks
+scripts/                 -> OS-native validation, coordination and guardrail adoption tools
 ```
 
 The core idea is simple: keep current truth, active work, rationale, and evidence separate enough that an agent can retrieve only what it needs, while preserving stable identities and explicit boundaries.
@@ -328,6 +328,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\validate-windows.ps1
 
 The validators use OS-provided tooling and require no Python, Node.js, Go, Rust, Java, .NET, or project-language runtime.
 
+## Native-first security governance
+
+ContextRail helps agents review existing security controls, report their status, and offer project-specific improvements with user approval. OS-native audit and setup scripts prepare candidate settings for Claude Code and Codex and provide Antigravity project permission guidance. An optional Git pre-push guard protects main/master against non-fast-forward updates and deletion locally. Capability, configuration and observed runtime behavior are reported separately.
+
+Run the audit during adoption or when security controls change. The ordinary memory validator remains focused on governance and trace integrity. See the [adoption guide](docs/ADOPTION.md) for setup commands and compatibility requirements, and the [safety guide](docs/SAFETY-GUARDRAILS.md) for authorization and verification boundaries.
+
 ## Validation scope
 
 ContextRail validators check governance and trace integrity, including:
@@ -485,7 +491,8 @@ Subsequent 1.x releases extend the operating policy without turning ContextRail 
 - **1.3:** reuse-first engineering and license-aware integration boundaries;
 - **1.4:** lightweight shared-repository coordination and explicit separation of repository-shared instructions from personal agent preferences;
 - **1.5.0:** closed-task lifecycle compaction so Board stays unfinished-only, History owns completion evidence, and Notes remains bounded;
-- **1.5.1:** proven recoverability before destructive change plus durable rationale for material agent decisions and deliberate technical debt.
+- **1.5.1:** proven recoverability before destructive change plus durable rationale for material agent decisions and deliberate technical debt;
+- **1.6.0:** native-first security governance with a guardrail audit, reviewed agent-specific setup plans and optional local Git protection.
 
 New mechanisms should continue to earn their place through repeated real-world need rather than expanding the harness by default.
 

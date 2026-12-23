@@ -87,6 +87,10 @@ jobs:
       - name: Validate canonical template payload
         run: sh source/template/scripts/validate-linux.sh --root source/template --strict
 
+      - name: Verify guardrail regression fixtures before publication
+        working-directory: source
+        run: sh tests/test-guardrails.sh
+
       - name: Clone published template
         run: git clone --depth 1 "https://github.com/${TEMPLATE_REPOSITORY}.git" published
 

@@ -1,6 +1,7 @@
 param(
     [string]$Root = "",
-    [switch]$Strict
+    [switch]$Strict,
+    [switch]$RequireGuardrails
 )
 
 $ErrorActionPreference = "Stop"
@@ -312,6 +313,7 @@ function Get-GovernedFiles {
     param([Parameter(Mandatory = $true)][string]$Directory)
 
     foreach ($Child in Get-ChildItem -LiteralPath $Directory -Force) {
+        if (($Child.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { continue }
         if (-not $Child.PSIsContainer) {
             $Child
             continue
@@ -331,6 +333,7 @@ foreach ($File in Get-GovernedFiles -Directory $Root) {
 
     $LowerName = $File.Name.ToLowerInvariant()
     if ($ExcludedValidatorNames -contains $LowerName) { continue }
+    if ($LowerName -match '^\.env($|\.)|^\.git-credentials$|^id_(rsa|ed25519)$' -or $File.Extension.ToLowerInvariant() -in @('.pem','.key','.p12','.pfx') -or $Relative -match '(^|/)(\.claude/settings[^/]*\.json|\.codex/config\.toml)$') { continue }
     if ($ExcludedExtensions -contains $File.Extension.ToLowerInvariant()) { continue }
     if ($LowerName -match '\.min\.(js|css)$') { continue }
 
@@ -374,8 +377,21 @@ foreach ($File in Get-GovernedFiles -Directory $Root) {
 
 Check-ContextRailUpdate
 
+$GuardrailStatus = 0
+$GuardrailChecker = Join-Path $PSScriptRoot "check-guardrails.ps1"
+if ($RequireGuardrails) {
+    if (Test-Path -LiteralPath $GuardrailChecker -PathType Leaf) {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $GuardrailChecker -Root $Root -RequireGuardrails
+        $GuardrailStatus = $LASTEXITCODE
+    } else {
+        $GuardrailStatus = 2
+        Report-Notice "Required guardrail checker unavailable"
+    }
+}
+
 Write-Host ""
 Write-Host "Summary: $($script:ErrorCount) error(s), $($script:WarningCount) warning(s)"
 if ($script:ErrorCount -gt 0) { exit 1 }
 if ($Strict -and $script:WarningCount -gt 0) { exit 2 }
+if ($GuardrailStatus -ne 0) { exit 2 }
 Write-Host "PASS  Project memory and code trace contract is valid" -ForegroundColor Green

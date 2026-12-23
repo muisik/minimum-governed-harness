@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+# Optional local Git defense in depth. Server-side protected branch rules remain authoritative.
+set -eu
+# Git pre-push protocol: local ref, local object, remote ref, remote object.
+while IFS=' ' read -r local_ref local_oid remote_ref remote_oid; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master) ;;
+    *) continue ;;
+  esac
+  case "$local_oid" in *[!0]*) ;; *) echo "ContextRail: protected branch deletion blocked: $remote_ref" >&2; exit 1 ;; esac
+  case "$remote_oid" in *[!0]*) ;; *) continue ;; esac
+  # Fail closed when the remote commit cannot be proven an ancestor of the proposed commit.
+  if ! git merge-base --is-ancestor "$remote_oid" "$local_oid" 2>/dev/null; then
+    echo "ContextRail: protected branch non-fast-forward update blocked: $remote_ref" >&2
+    exit 1
+  fi
+done

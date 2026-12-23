@@ -2,10 +2,12 @@
 set -eu
 
 STRICT=0
+REQUIRE_GUARDRAILS=0
 ROOT=""
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --strict) STRICT=1 ;;
+    --require-guardrails) REQUIRE_GUARDRAILS=1 ;;
     --root)
       shift
       [ "$#" -gt 0 ] || { echo "ERROR --root requires a path" >&2; exit 2; }
@@ -303,6 +305,12 @@ done
 is_trace_candidate() {
   path=$1
   rel=${path#"$ROOT/"}
+  # Sensitive paths are excluded independently of filename casing, including on Git Bash.
+  case "$rel" in *[A-Z]*) sensitive_rel=$(printf '%s' "$rel" | LC_ALL=C tr '[:upper:]' '[:lower:]') ;; *) sensitive_rel=$rel ;; esac
+  case "$sensitive_rel" in
+    .env|*/.env|.env.*|*/.env.*|.git-credentials|*/.git-credentials|*.pem|*.key|*.p12|*.pfx|id_rsa|*/id_rsa|id_ed25519|*/id_ed25519|.claude/settings*.json|*/.claude/settings*.json|.codex/config.toml|*/.codex/config.toml)
+      return 1 ;;
+  esac
   case "$rel" in
     *.md|*.markdown|*.rst|*.txt|*.lock|*.map|*.min.js|*.min.css|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico|*.pdf|*.zip|*.gz|*.tar|*.7z|*.jar|*.dll|*.exe|*.so|*.dylib|*.class|*.pyc|*.pyo|*.wasm)
       return 1
@@ -346,10 +354,21 @@ find "$ROOT" \
 
 check_for_update
 
+guardrail_status=0
+if [ "$REQUIRE_GUARDRAILS" -eq 1 ]; then
+  if [ -f "$SCRIPT_DIR/check-guardrails.sh" ]; then
+    sh "$SCRIPT_DIR/check-guardrails.sh" --root "$ROOT" --require-guardrails || guardrail_status=$?
+  else
+    guardrail_status=2
+    notice "Required guardrail checker unavailable"
+  fi
+fi
+
 error_count=$(wc -l < "$ERRORS" | tr -d ' ')
 warning_count=$(wc -l < "$WARNINGS" | tr -d ' ')
 printf '\nSummary: %s error(s), %s warning(s)\n' "$error_count" "$warning_count"
 
 [ "$error_count" -eq 0 ] || exit 1
 [ "$STRICT" -eq 0 ] || [ "$warning_count" -eq 0 ] || exit 2
+[ "$guardrail_status" -eq 0 ] || exit 2
 echo "PASS  Project memory and code trace contract is valid"

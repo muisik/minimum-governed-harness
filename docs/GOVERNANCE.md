@@ -207,3 +207,8 @@ Complete implementation, native tests, code-trace maintenance, Board removal, No
 ## When to add another memory file
 
 Add one only when a separate owner, security boundary, lifecycle, independent reuse need, or enough search noise creates a real boundary. Do not split merely because a section is long. Completion compaction, external handoffs, and implementation traces should continue to use the existing four memory roles rather than creating new canonical stores.
+
+
+## Agent-independent security baseline
+
+Security policy is canonical in the shared operating guide, with native configuration candidates and operator-assisted setup. The implementing agent reports capability, configuration and observed runtime evidence. Human approval, OS sandbox/ACL and repository rules provide enforcement within their respective scopes. The read-only audit supports adoption and security-control changes. Routine memory validation remains focused on its existing contract. Explicit required protection fails when independent evidence is absent. Existing configurations, hooks, and trust decisions remain user-controlled.

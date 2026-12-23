@@ -25,3 +25,12 @@ Trivial local implementation choices do not require durable records. Deliberate 
 ## Why these rules are semantic
 
 These boundaries depend on asset-specific recovery sufficiency, decision materiality, delegated authority, and technical context. ContextRail therefore treats them as agent operating invariants rather than pretending they can be reliably enforced by filename or keyword heuristics. Project-native controls, database backup policies, cloud safeguards, branch protection, tests, and human approvals remain authoritative where they apply.
+
+
+## Native-first guardrail adoption
+
+The read-only audit discovers available controls, compares known candidate files, and reports the evidence boundary. The setup plan binds exact candidate bytes to a reviewed fingerprint and creates new files only after human approval. Existing configurations and user presets remain under operator control. Apply native permissions and sandbox settings through supported runtime mechanisms.
+
+When capability or active configuration is uncertain, inspect the runtime documentation, prepare the smallest project-specific recommendation, and verify applicable controls with disposable dummy files. For Codex, the setup probe checks compatibility with the existing sandbox backend. For Antigravity, review project permissions and supported controls through its native interface. Keep file-tool and terminal permissions in their observed scope.
+
+The optional Git pre-push hook checks main/master rewrites and deletions. Hosted branch rules and independent OS/runtime authority remain separate technical controls. Protect security configuration outside the agent's own authority. Routine memory validation follows its existing contract. The explicit require-guardrails option fails closed without independent proof.

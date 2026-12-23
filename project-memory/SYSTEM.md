@@ -1,140 +1,79 @@
 # System
 
-This file describes the current implemented ContextRail development and distribution system.
+Current implemented ContextRail development and distribution system.
 
 ## Purpose and Scope
 
-ContextRail provides a minimal governed system map, project-memory layer, external-handoff intake contract, task-linked implementation trace, memory lifecycle compaction, governed delegation guardrails, reuse-first engineering guidance, recoverability-before-destruction guidance, durable rationale for material agent decisions and technical debt, and lightweight shared-work coordination for coding-agent repositories.
+ContextRail is a repo-local governance layer for coding agents: a bounded system map, task memory, durable rationale, external intake, traceability, coordination, safe execution and native security adoption. It supports context-efficient work, provider-independent handoffs and capability-based model selection under native runtime/user authority.
 
-This repository develops, tests, documents, versions, and publishes the reusable template. ContextRail does not generate specifications, manage projects, perform semantic retrieval, operate a multi-agent runtime, choose dependencies for a project, provide legal advice, enforce repository permissions, prove backup correctness, or replace project-native verification and operational safeguards.
+This repository develops, tests, documents and publishes the reusable template. Runtime execution, security enforcement, verification, model selection and operational safeguards belong to the project's existing tools and authorities.
 
 ## Components
 
-- `template/` — canonical source for every file distributed to user repositories.
-- `template/AGENTS.md` — canonical distributed operating contract, including memory lifecycle, durable decision rationale, recoverability before destructive change, reuse-first engineering, governed delegation, and shared-work coordination.
-- `template/handoffs/HANDOFF.md` — generic procedure for adopting external packages into local Board and Notes records.
-- `template/scripts/validate-linux.sh`, `validate-macos.sh`, and `validate-windows.ps1` — OS-native project-memory, lifecycle-compaction, and code-trace validators.
-- `template/scripts/check-coordination.sh` and `check-coordination.ps1` — advisory shared-work checks for active task ownership, branch identity, and path-scope overlap.
-- `template/scripts/check-guardrails.sh` and `check-guardrails.ps1` — read-only native security capability and candidate configuration audit with explicit runtime evidence limits.
-- `template/scripts/setup-guardrails.sh` and `setup-guardrails.ps1` — reviewable native candidate configuration plans, exact-content approved file creation, and operator-assisted fallback. `template/scripts/guardrails/` contains the candidate assets and optional Git pre-push hook.
-- `project-memory/` — ContextRail's own system model, unfinished work, durable rationale, and completion evidence.
-- `docs/` — public adoption and governance documentation, including `SAFETY-GUARDRAILS.md`.
-- `tests/fixtures/valid-trace/` — valid implementation and principal-test task trace.
-- `tests/fixtures/invalid/` — deliberately invalid memory, identity, and code-trace examples.
-- `tests/fixtures/team-coordination/` — deterministic active-task overlap and GitHub actor-mismatch examples.
-- `tests/fixtures/lifecycle-compaction/` — deterministic completed-task Notes-bloat and compact-stub examples.
-- `.github/workflows/validate-memory.yml` — Linux, macOS, and Windows contract validation, guardrail regression fixtures, exact failure/warning assertions, coordination-check assertions, and same-version published-template drift detection.
-- `.github/workflows/release.yml` — release-marker or manual-triggered template synchronization, archive creation, round-trip verification, checksums, manifest generation, and GitHub Release publication.
-- `muisik/contextrail-template` — clean published mirror used as the GitHub Template Repository; the historical `isikmuhamm` URL redirects to the same repository.
-- GitHub Releases — immutable version announcements and clean downloadable template archives.
+- `template/` — canonical distribution source; `AGENTS.md` is the shared operating contract with thin agent adapters.
+- `template/project-memory/` — four bounded memory roles; `template/handoffs/HANDOFF.md` is the external intake procedure.
+- `template/scripts/validate-linux.sh`, `validate-macos.sh`, `validate-windows.ps1` — memory lifecycle and trace validation.
+- `template/scripts/check-coordination.sh` and `check-coordination.ps1` — advisory active-task overlap/branch-owner checks.
+- `template/scripts/check-guardrails.sh` and `check-guardrails.ps1` — native capability/configuration audit with explicit runtime evidence limits.
+- `template/scripts/setup-guardrails.sh` and `setup-guardrails.ps1` — human-reviewed exact-content candidate plans, no-overwrite creation and operator guidance. `guardrails/` contains assets and optional Git pre-push protection.
+- `template/scripts/measure-context.sh` and `measure-context.ps1` — optional read-only context footprint report for bootstrap, exact selected Notes sections and full-memory baseline.
+- `project-memory/` — this repository's governance records. `README.md` and `docs/` — public product/adoption guidance.
+- `tests/fixtures/` — valid-trace, invalid, lifecycle-compaction and coordination fixtures; standalone guardrail and context-budget regression scripts.
+- `.github/workflows/validate-memory.yml` — Linux, macOS, Windows validation and regression checks plus same-version template consistency.
+- `.github/workflows/release.yml` — synchronized mirror, ZIP, manifest, checksum and GitHub Release publication after validation/regression checks.
+- `muisik/contextrail-template` — clean published mirror (historical `isikmuhamm` URL redirects); GitHub Releases contain versioned archives.
 
 ## Primary Flows
 
-1. Reusable changes are made under `template/`.
-2. External packages in a user repository are staged under `handoffs/incoming/`, deduplicated, and converted into local Notes records and independently verifiable Board tasks before implementation.
-3. Unfinished tasks remain in `BOARD.md` with necessary implementation detail retrieved by exact ID from `NOTES.md`.
-4. Material agent-made technical choices that are within delegated authority and constrain future work preserve durable rationale in the appropriate Notes record. Deliberate technical debt records what was deferred, why, its consequence or risk, and a repayment trigger or condition.
-5. Before destructive, irreversible, or material data-loss-risk work, the agent establishes a concrete recovery path appropriate to the affected asset. If recoverability cannot be established, the operation stops unless permanent destruction of that exact target is itself explicitly user-authorized; collateral loss remains outside that authorization.
-6. When a task is completed or cancelled, it leaves the Board; detailed implementation notes, acceptance proof, test evidence, outcome, and remaining boundary move to `HISTORY.md`, while Notes retains at most a short task stub when discoverability is useful. Durable `REQ`, `DEC`, and `RISK` records remain when they still explain current or future work.
-7. `SYSTEM.md` changes on task completion only when current architecture, flow, interface, ownership, invariants, or known limits changed.
-8. Durable implementation boundaries and principal regression tests may carry a local `TASK-####` pointer and short invariant.
-9. In a shared repository, an active task may declare its working `Branch` and expected path-prefix `Scope`; the coordination checker exposes likely overlap with other active work and can compare a matching GitHub branch's simple `@username` owner with `GITHUB_ACTOR`.
-10. Coordination findings are advisory. Agents narrow or coordinate materially overlapping work instead of treating ContextRail metadata as a file lock or permission grant.
-11. For non-trivial capabilities likely to have proven existing solutions, the primary agent performs proportional ecosystem research before substantial custom implementation and prefers compatible reuse or integration when it materially satisfies the requirement.
-12. External code or components are incorporated only when their license and terms are compatible with the project's intended use; incompatible implementations may inform behavior, architecture, interfaces, failure modes, and tradeoffs but are not copied or closely translated.
-13. The primary agent may delegate bounded, low-risk, objectively verifiable execution work to native workers while retaining judgment, integration, review, and completion ownership.
-14. Validators confirm memory lifecycle, identity, references, completed-task compaction, and task-linked code-pointer integrity on Linux, macOS, and Windows; the separate coordination checker reports parallel-work advisories.
-15. Documentation, changelog, and `.contextrail-version` are updated with a released behavior change.
-16. A `vX.Y.Z` release identity is supplied by workflow dispatch or a main commit carrying `[release:vX.Y.Z]`; the release workflow requires that identity, changelog heading, and `.contextrail-version` to agree.
-17. The release workflow synchronizes `template/` to the published template repository when needed and verifies a fresh clone against the source payload.
-18. A clean ZIP is built from `template/`, extracted, and compared back to source before the GitHub Release is created.
-19. Users either create a new repository from the clean template or download the matching release archive.
+1. Reusable edits occur under `template/`. Agents load the bounded System/Board and exact relevant Notes records, then only necessary source/tests. History and raw handoffs are retrieved for specific evidence.
+2. External packages under `handoffs/incoming/` are deduplicated and adopted into local Notes and independently verifiable Board outcomes before coding.
+3. Work uses small reversible slices and verified acceptance. Record authorized material decisions, technical debt and recoverability evidence in the appropriate task/decision/risk records.
+4. Select sufficient native capability for the task's complexity and risk. For bounded workers or cross-session handoff, carry exact scope, accepted decisions, invariants, acceptance, verification, recoverable current state and stop conditions. Escalate conflict, expanded risk/scope or repeated non-progress to capable ownership. Primary ownership, review and closure remain with the primary agent.
+5. Close tasks by removing Board entries and moving detail/evidence to History, retaining compact Notes stubs and durable records. Update System for implemented current-truth changes only. Trace comments link current durable implementation/test boundaries to local task IDs.
+6. In shared work, inspect Board ownership/branch/path-prefix overlaps and coordinate material conflicts; native repo rules govern access and merges.
+7. On adoption or relevant runtime/security changes, audit native controls, review candidate plans with the user and verify actual runtime behavior independently. Routine validation omits the guardrail audit and context measurement.
+8. Run OS-native validators and regression fixtures; canonical verification remains integrated with native project tests.
+9. A release tag supplied by manual dispatch or a main commit marker must match the changelog and `.contextrail-version`. The workflow synchronizes the published mirror, compares a fresh clone and extracted clean ZIP to source, and publishes verified assets. Users adopt the template or versioned archive.
 
 ## Boundaries and Sources of Truth
 
-- Reusable distribution payload — `template/`.
-- Current ContextRail system model — this file.
-- Active ContextRail work and optional coordination metadata — `project-memory/BOARD.md`.
-- Open/planned task detail plus durable requirements, decisions, risks, rationale, material agent-decision context, and technical-debt rationale — `project-memory/NOTES.md`.
-- Completed/cancelled task detail and canonical completion evidence — `project-memory/HISTORY.md`.
-- Shared agent workflow and guardrails — `template/AGENTS.md`.
-- External-handoff intake procedure — `template/handoffs/HANDOFF.md`.
-- Raw external packages in user repositories — non-canonical source evidence under `handoffs/`.
-- Runtime behavior — source code and native tests.
-- Repository permissions, branch protection, CODEOWNERS, review, and merge authority — repository-native hosting controls, not ContextRail Board metadata.
-- Public behavior and adoption claims — `README.md` and `docs/`.
-- Published user template — generated mirror at `muisik/contextrail-template`; it is not independently edited.
-- Official versions and downloadable archives — GitHub Releases in `minimum-governed-harness`.
+- Distribution source — `template/`; published template — generated mirror. Releases derive from the canonical payload.
+- Current implemented truth — System; unfinished work — Board; open detail and durable rationale — Notes; completed evidence — History.
+- Agent behavior policy — canonical AGENTS; intake — HANDOFF; raw external packages — supporting source evidence.
+- Runtime behavior — source and native tests; public claims — README and docs; repository access/merge authority — CODEOWNERS, permissions, branch rules and CI.
+- Runtime/model capability, tokens, cost and approvals — native execution environment/provider and operator. Footprint measurement is advisory.
 
 ## Invariants
 
-- `template/` is the only canonical source for distributed files.
-- The published template contains only files intended to remain in a user's repository and excludes this development repository's README, license, changelog, contribution guide, fixtures, and development history.
-- The four-file memory model remains the default: System for current truth, Board for unfinished tasks, Notes for open/planned detail and durable rationale, History for completion/cancellation evidence.
-- A completed or cancelled task does not remain on the Board; detailed closed-task implementation evidence is canonical in History and is not duplicated in Notes.
-- A closed task may keep a short Notes stub for exact-ID discoverability; durable `REQ`, `DEC`, and `RISK` records remain when still meaningful.
-- External packages are adopted into local records before implementation and do not become another canonical memory store.
-- Stable record identities do not reuse the same normalized title under different IDs.
-- Task-linked code markers resolve to a local Board or History lifecycle record and matching Notes detail; comments point to the task that best explains the current invariant rather than accumulating full edit history.
-- Agents do not silently broaden the selected task, and rationale never grants authority to exceed delegated scope, accepted requirements, security boundaries, public contracts, or other ownership boundaries.
-- Material agent-made technical decisions that constrain future work preserve durable rationale in project memory when the agent is authorized to make them; trivial local implementation choices do not require durable records.
-- Deliberate technical debt records the deferral, reason, consequence or risk, and a concrete repayment trigger or condition.
-- Destructive, irreversible, or material data-loss-risk operations require a concrete recovery path appropriate to the affected asset before execution unless permanent destruction of that exact target is itself explicitly user-authorized.
-- Recoverability is proven rather than presumed: tracked source requires a known recoverable Git state with existing user changes preserved, while persistent or external state requires an appropriate backup, snapshot, export, version, rollback, or equivalent mechanism whose scope and freshness are understood.
-- Explicit authorization for intentional permanent destruction does not authorize collateral loss outside the stated target and scope.
-- `Owner` remains the canonical responsibility field for unfinished tasks; `Branch` and `Scope` are optional coordination metadata rather than lifecycle authorities.
-- Shared-work scope overlap and GitHub branch-owner mismatch are advisory findings; they do not grant ownership, lock files, or override CODEOWNERS, branch protection, permissions, or reviewer authority.
-- Substantial custom infrastructure is a justified decision rather than the default starting point when proven compatible capability is readily available.
-- External adoption considers functional fit, maintenance, security, license compatibility, portability, operational constraints, and replacement cost.
-- Incompatible implementation code is not copied or closely translated; only independently reusable engineering knowledge informs a separate implementation.
-- Replaceable third-party capability should remain behind a small project-owned boundary when practical; unnecessary forks are avoided and justified deltas stay minimal and documented.
-- Delegation never transfers end-to-end task ownership, durable project judgment, final review, or completion authority away from the primary agent.
-- Delegated output is not completion evidence until the primary agent inspects and verifies the actual result.
-- ContextRail does not hard-code model providers or authorize metered paid delegation without explicit user approval.
-- Linux, macOS, and Windows validators implement the same governance contract; Linux/macOS and Windows coordination checkers implement the same advisory semantics.
-- The empty clean template and valid trace fixture pass strict validation; deliberately invalid fixtures emit and fail on the expected identity, orphan, and code-pointer findings.
-- The lifecycle-compaction fixture emits the expected completed-task detail warning under strict validation while its compact closed-task stub does not emit that warning.
-- The coordination fixture emits the expected active-scope overlap and branch-owner mismatch advisories on all supported operating-system jobs.
-- If source and published repositories declare the same `.contextrail-version`, their payloads are byte-equivalent.
-- A GitHub Release is created only after the source payload, fresh published-template clone, and extracted release ZIP compare equal.
-- Release identity, changelog section, and `.contextrail-version` identify the same semantic version.
-- Project-native tests remain authoritative for runtime behavior; ContextRail validation governs memory and pointer integrity.
-- Security adoption distinguishes capability, candidate configuration and observed runtime evidence. Existing settings remain operator-controlled; new candidates require review and exact-content approval. Routine memory validation does not run the guardrail audit.
+- Distribution excludes this development repository's README, license, changelog, contribution guide, fixtures and history. Same-version source and mirror must be byte-equivalent; release requires fresh clone and extracted ZIP equivalence, matching tag/version/changelog.
+- Stable record identities do not reuse normalized titles. Closed tasks leave Board, with evidence in History and only compact discoverability stubs in Notes; durable REQ/DEC/RISK records remain. External packages are adopted before implementation.
+- Task-linked traces resolve to a local lifecycle record and Notes detail, protecting the current invariant rather than accumulating edit history. Commentless/generated/vendor/lock/binary boundaries are mapped in Notes/History.
+- Stay within selected scope and authority. Preserve material authorized rationale and debt deferral, reason, risk and repayment trigger; trivial choices stay local. A rationale never grants broader authority.
+- Establish concrete recovery appropriate to destructive/data-loss-risk work, preserving user changes and known Git state or verified asset-specific backup/rollback. Explicit permanent destruction authority excludes collateral loss.
+- Board Owner is responsibility; Branch/Scope and actor mismatch are advisory visibility signals, never locks or authorization.
+- Research proportional to unsettled substantial work; favor compatible proven capability. Evaluate license, fit, maintenance/security, constraints, portability and replacement cost. Use independently derived knowledge from incompatible implementations; prefer upstream and small replaceable boundaries.
+- Model selection and handoffs are provider-independent. Bounded workers receive scoped, decided work and stop conditions; primary review and closure require actual evidence. Paid APIs/credits require explicit authority. Context efficiency preserves acceptance, correctness, safety and recovery; repeat attempts need a new evidence-backed hypothesis.
+- Native security audit reports capability, candidate configuration and observed runtime separately. New candidate files require exact-content approval and preserve existing settings. Native trust, sandbox, effective hooks and hosted rules govern enforcement.
+- OS validators implement the same contract; coordination and context footprint reports are advisory. Clean template/valid traces pass; invalid fixtures prove duplicate, orphan and code-reference failures. Lifecycle fixtures prove warning/strict exit without false positives; coordination proves two advisory findings; guardrail/context fixtures prove candidate scope and exact measurement.
 
 ## External Interfaces
 
-- GitHub repository `muisik/contextrail-template`.
-- GitHub Releases API and `gh` CLI used by Actions.
-- GitHub Actions runners for Linux, macOS, and Windows.
-- GitHub Actions `GITHUB_ACTOR`, `GITHUB_HEAD_REF`, and `GITHUB_REF_NAME` values for best-effort coordination identity checks.
-- Repository secret `CONTEXTRAIL_TEMPLATE_TOKEN` for cross-repository template publication.
+- GitHub Actions Linux/macOS/Windows runners; GitHub Releases API/`gh`; `muisik/contextrail-template`; `CONTEXTRAIL_TEMPLATE_TOKEN` for mirror publication.
+- GitHub Actions `GITHUB_ACTOR`, `GITHUB_HEAD_REF`, `GITHUB_REF_NAME` for advisory branch identity.
+- Native project test/verification tools, agent permission settings/CLI and provider-reported usage metrics.
 
 ## Known Limits
 
-- Existing user repositories do not receive template updates automatically.
-- Completion-compaction validation is structural and heuristic; it does not compare prose semantically or prove that every durable rationale item was preserved before compaction.
-- Recoverability sufficiency, material decision significance, delegated decision authority, and technical-debt rationale quality are semantic judgments. ContextRail documents these operating invariants but does not pretend to prove them with filename or keyword heuristics.
-- ContextRail does not verify that backups can actually restore successfully; project-native backup, restore, cloud, database, and operational controls remain authoritative.
-- Security candidate matching and disposable startup probes cannot establish independent enforcement. Native permissions, OS sandboxing, effective hook chains and hosted repository rules require verification in their actual runtime. Explicit required protection returns a failure without this evidence.
-- Shared-work coordination is advisory and repo-local; it does not reserve files, prevent concurrent edits, prove a GitHub account exists, or replace repository-native authorization and review controls.
-- Scope overlap is based on declared repository-relative path prefixes; it does not perform semantic code ownership or symbol-level conflict prediction.
-- ContextRail defines reuse-first decision guidance but does not perform dependency due diligence, guarantee license compatibility, or replace project-specific legal/security review.
-- ContextRail defines delegation policy but does not provide or orchestrate a multi-agent runtime; execution capabilities come from the active coding environment.
-- Validator and coordination-checker implementations are intentionally OS-native and require parity maintenance across shell and PowerShell.
-- Code-trace validation proves pointer integrity and nearby invariant text, not semantic correctness or test adequacy.
-- Commentless, generated, vendor, lock, and binary files rely on task Notes for implementation mapping while the task is open and on History/current governing tasks after closure as appropriate.
+- Existing projects update only through explicit adoption/update. ContextRail provides policy and local evidence, leaving execution and authority to native controls.
+- Lifecycle compaction is structural/heuristic; recoverability sufficiency, decision materiality, delegation authority, debt rationale, semantic correctness and test adequacy require judgment. Code traces prove pointer integrity.
+- Security matching/startup probes cannot prove independent enforcement; explicit required protection fails without evidence. Coordination uses declared path prefixes and cannot prove conflict freedom, ownership or account existence.
+- Reuse guidance cannot prove dependency/license suitability. ContextRail supplies no model router, multi-agent runtime, paid execution or token billing system. The optional footprint report excludes code/tool output and measures normalized text bytes; provider tokens, cache and total cost require observed usage.
+- OS-native script implementations require parity maintenance.
 
 ## Decision References
 
-- `DEC-0001` — four bounded memory files separate current truth, work, rationale, and evidence.
-- `DEC-0002` — `template/` is the canonical distribution source; the separate template repository is a generated mirror.
-- `DEC-0003` — ContextRail validation joins one project-native canonical verification pipeline instead of creating a parallel test system.
-- `DEC-0004` — template creation and versioned release archives are parallel distribution channels derived from one verified payload.
-- `DEC-0005` — external packages are non-canonical staging inputs adopted into local Board and Notes records.
-- `DEC-0006` — durable implementation boundaries use one governing task pointer and short current invariant.
-- `DEC-0007` — native delegation is allowed only for bounded verifiable work while the primary agent retains judgment, review, completion authority, and paid-usage control.
-- `DEC-0008` — non-trivial work uses reuse-first ecosystem research, license-aware incorporation, independent implementation for incompatible sources, and justified custom infrastructure.
-- `DEC-0009` — shared-work coordination uses Board ownership plus optional branch and path-scope metadata for advisory collision visibility while repository-native controls remain authoritative.
-- `DEC-0010` — closed task detail compacts into History while Notes retains only short task stubs plus durable requirements, decisions, and risks.
-- `DEC-0011` — destructive or material data-loss-risk work requires proven recoverability unless permanent destruction of the exact target is itself explicitly user-authorized.
-- `DEC-0012` — material agent-made decisions and deliberate technical debt preserve durable rationale while trivial local choices remain unlogged and rationale never expands delegated authority.
+- `DEC-0001`–`DEC-0006` — bounded memory roles, canonical distribution, native validation, synchronized releases, external intake and trace integrity.
+- `DEC-0007` — bounded delegation under primary ownership and paid-usage control.
+- `DEC-0008`–`DEC-0010` — reuse first, advisory coordination and closed-task compaction.
+- `DEC-0011`–`DEC-0012` — proven recoverability and durable authorized rationale.
+- `DEC-0013` — minimize recurring context, select sufficient capability by risk, evidence-driven escalation and measured footprint.

@@ -6,7 +6,7 @@
 
 It gives an agent a bounded current system map, unfinished work queue, durable rationale, completion evidence, external-handoff intake, task-linked implementation trace, and operating rules for safe delegation, verification, reuse, and shared-repository coordination — without replacing the agent's native planner or turning the repository into a project-management platform.
 
-Current source version: **v1.6.0**. Download the [latest published release](https://github.com/muisik/minimum-governed-harness/releases/latest).
+Current source version: **v1.7.0**. Download the [latest published release](https://github.com/muisik/minimum-governed-harness/releases/latest).
 
 ## At a glance
 
@@ -18,7 +18,7 @@ project-memory/BOARD.md  -> What unfinished work exists now, and who owns it?
 project-memory/NOTES.md  -> What does the work mean, and why are decisions being made?
 project-memory/HISTORY.md-> What was completed or cancelled, and what proves it?
 handoffs/                -> How external work packages enter the governed model
-scripts/                 -> OS-native validation, coordination and guardrail adoption tools
+scripts/                 -> OS-native validation, coordination, security adoption and context measurement
 ```
 
 The core idea is simple: keep current truth, active work, rationale, and evidence separate enough that an agent can retrieve only what it needs, while preserving stable identities and explicit boundaries.
@@ -28,6 +28,7 @@ The core idea is simple: keep current truth, active work, rationale, and evidenc
 ContextRail is intentionally small, but the operating contract covers more than memory files:
 
 - **bounded context retrieval** instead of loading the whole project history;
+- **context and model efficiency** through compact recurring instructions, targeted tool output, capability-based model selection, portable handoffs and evidence-driven escalation;
 - **completion compaction** so closed-task evidence moves to History while Notes stays focused on active detail and durable rationale;
 - **durable rationale for material agent decisions and deliberate technical debt** without logging trivial local choices;
 - **proven recoverability before destructive or material data-loss-risk work** rather than assuming a backup exists;
@@ -334,6 +335,12 @@ ContextRail helps agents review existing security controls, report their status,
 
 Run the audit during adoption or when security controls change. The ordinary memory validator remains focused on governance and trace integrity. See the [adoption guide](docs/ADOPTION.md) for setup commands and compatibility requirements, and the [safety guide](docs/SAFETY-GUARDRAILS.md) for authorization and verification boundaries.
 
+## Context and model efficiency
+
+ContextRail helps limit the recurring context loaded per task and carry decided work across coding-agent sessions. Use a sufficient native model for the task's complexity and risk. A bounded implementation can use an economical model when its scope, invariants, acceptance and verification are established. Reserve ambiguous requirements, architecture, material risk and final judgment for capable ownership. Repeated failures without progress trigger an evidence-based handoff.
+
+The optional context footprint report measures the guide, System, Board and exact selected Notes sections against a full-memory read. It reports normalized text bytes, without provider-specific token estimates. Use provider-reported input/output tokens, cache and cost to benchmark actual usage on equivalent tasks with the same acceptance criteria. See [adoption and measurement](docs/ADOPTION.md#context-efficiency-and-measurement).
+
 ## Validation scope
 
 ContextRail validators check governance and trace integrity, including:
@@ -391,6 +398,13 @@ scripts/
   validate-windows.ps1
   check-coordination.sh
   check-coordination.ps1
+  check-guardrails.sh
+  check-guardrails.ps1
+  setup-guardrails.sh
+  setup-guardrails.ps1
+  guardrails/
+  measure-context.sh
+  measure-context.ps1
 ```
 
 They deliberately exclude ContextRail's own README, license, changelog, contribution guide, documentation, test fixtures, and development history. For that reason the published `muisik/contextrail-template` mirror is intentionally README-free: public product and adoption documentation lives in this development repository, while the mirror stays byte-equivalent to the clean `template/` payload.
@@ -492,7 +506,8 @@ Subsequent 1.x releases extend the operating policy without turning ContextRail 
 - **1.4:** lightweight shared-repository coordination and explicit separation of repository-shared instructions from personal agent preferences;
 - **1.5.0:** closed-task lifecycle compaction so Board stays unfinished-only, History owns completion evidence, and Notes remains bounded;
 - **1.5.1:** proven recoverability before destructive change plus durable rationale for material agent decisions and deliberate technical debt;
-- **1.6.0:** native-first security governance with a guardrail audit, reviewed agent-specific setup plans and optional local Git protection.
+- **1.6.0:** native-first security governance with a guardrail audit, reviewed agent-specific setup plans and optional local Git protection;
+- **1.7.0:** compact recurring context, model selection and escalation policies, portable execution briefs, and optional context footprint measurement.
 
 New mechanisms should continue to earn their place through repeated real-world need rather than expanding the harness by default.
 

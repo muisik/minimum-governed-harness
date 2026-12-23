@@ -91,6 +91,10 @@ jobs:
         working-directory: source
         run: sh tests/test-guardrails.sh
 
+      - name: Verify context footprint regression fixtures before publication
+        working-directory: source
+        run: sh tests/test-context-budget.sh
+
       - name: Clone published template
         run: git clone --depth 1 "https://github.com/${TEMPLATE_REPOSITORY}.git" published
 

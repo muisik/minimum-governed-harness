@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)", "Read(./.env.*)", "Read(./**/.env)", "Read(./**/.env.*)",
+      "Edit(./.env)", "Edit(./.env.*)", "Edit(./**/.env)", "Edit(./**/.env.*)",
+      "Edit(./.claude/**)",
+      "Bash(git push --force *)", "Bash(git push --force-with-lease *)", "Bash(git push -f *)",
+      "PowerShell(git push --force *)", "PowerShell(git push --force-with-lease *)", "PowerShell(git push -f *)"
+    ],
+    "ask": ["Bash(rm *)", "Bash(git reset *)", "Bash(git push *)",
+      "PowerShell(Remove-Item *)", "PowerShell(git reset *)", "PowerShell(git push *)"]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": [".env", ".env.*", "**/.env", "**/.env.*"],
+      "denyWrite": [".env", ".env.*", "**/.env", "**/.env.*", ".claude"]
+    }
+  }
+}

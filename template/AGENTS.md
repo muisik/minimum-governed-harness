@@ -45,6 +45,21 @@ When ContextRail is newly added to an existing repository:
 9. If the repository has no verification pipeline yet, use the matching ContextRail validator as the temporary canonical command and create a task to establish native project verification.
 10. If the ContextRail-only GitHub workflow duplicates an established project CI job, move the validator step into that job and remove the standalone workflow.
 
+## Native-first security governance
+
+On first adoption, when the runtime or security configuration changes, or when requested, inspect the active agent's capabilities and existing native controls. Run the read-only guardrail audit and offer the user a project-specific plan for applicable improvements. Keep routine canonical validation focused on project memory and trace integrity.
+
+- Protect sensitive files, require authorization and concrete recovery for destructive actions, and review primary-branch history changes and external mutations.
+- Prefer documented native permissions, platform isolation and repository controls. Use the proposed Claude Code or Codex settings, Antigravity operator plan, or agent-assisted native guidance. Preserve user presets and stricter existing settings.
+- Review effective settings from all active scopes before applying a candidate. On Windows hosts, Claude Code Bash sandboxing requires WSL2; evaluate native file and command permission rules separately. Codex prefix rules govern requests to run outside the sandbox, and the candidate inherits the existing approval policy. Antigravity Turbo disables terminal sandboxing.
+- Obtain explicit human approval for configuration changes. Review existing config and hook chains; the installer creates new candidate files only. The plan fingerprint binds the proposed content, while the user grants authority. Keep global settings, trust, and security controls under independent user or runtime authority.
+- Distinguish capability, configuration and observed runtime behavior. Validate applicable controls with disposable dummy files and local Git fixtures. Report missing, unsupported or unverified controls and record material decisions and evidence in existing project memory.
+- Offer the optional local Git pre-push guard after reviewing existing hooks. Hosted branch rules remain authoritative. Explicit require-guardrails fails closed without independent runtime evidence.
+
+Linux/macOS: `sh scripts/check-guardrails.sh` and `sh scripts/setup-guardrails.sh --agent claude --plan` (alternatives: codex, antigravity).
+
+Windows: `powershell -NoProfile -File scripts/check-guardrails.ps1` and `powershell -NoProfile -File scripts/setup-guardrails.ps1 -Agent claude -Plan`.
+
 ## Session bootstrap
 
 1. Inspect the working tree before changing anything.

@@ -17,7 +17,8 @@ On first use, the coding agent should:
 5. record unfinished work in `BOARD.md`;
 6. put task detail, durable rationale, requirements, decisions, risks, and source provenance in `NOTES.md`;
 7. integrate the matching ContextRail validator into one canonical verification command;
-8. record that command in `AGENTS.md`.
+8. record that command in `AGENTS.md`;
+9. review the agent's native security controls and offer applicable project-specific improvements (see native-first security governance below).
 
 ## Existing repository or pinned version
 
@@ -162,3 +163,27 @@ project-memory/HISTORY.md
 `handoffs/HANDOFF.md` is the generic external-intake contract, and native code comments provide minimal implementation pointers into that core. Neither creates another canonical memory store.
 
 The published template also includes small tool adapters, OS-native validators, a minimal CI safety net, and empty handoff staging directories so users do not need to design the integration surface themselves.
+
+
+## Native-first security governance
+
+At adoption or a security-control change, run the read-only audit and report applicable project improvements to the user. Linux/macOS: `sh scripts/check-guardrails.sh`; Windows: `powershell -NoProfile -File scripts/check-guardrails.ps1`. Routine memory validation retains its existing contract. Explicit `--require-guardrails` / `-RequireGuardrails` currently returns exit 2 for a valid project because the audit cannot establish independent runtime evidence; configuration matches alone cannot satisfy this requirement.
+
+Generate a plan with `sh scripts/setup-guardrails.sh --agent claude --plan` (or codex/antigravity). On Windows use `powershell -NoProfile -File scripts/setup-guardrails.ps1 -Agent claude -Plan`. Review the installed runtime and proposed changes. For Claude Code and Codex, obtain human approval and use the printed plan fingerprint with `--apply HASH` / `-Apply HASH`. The installer creates new candidate files only. Existing configuration, overrides and hook chains require a reviewed native change. The fingerprint includes exact source-file digests.
+
+| Agent | Setup recommendation | Compatibility |
+|---|---|---|
+| Claude Code | Project file/command permissions and Bash sandbox candidate | Native sandbox on macOS/Linux/WSL2; review native file and command rules on Windows |
+| Codex | Project permissions profile and command rules | Compatible native sandbox backend, project trust and managed policy |
+| Antigravity | Native project permission guidance and operator review | Available settings and controls in the installed app/CLI |
+| Other agents | Agent-assisted native control review | Runtime-specific documentation and operator approval |
+
+Review [Claude Code permissions](https://code.claude.com/docs/en/permissions) and [sandbox support](https://code.claude.com/docs/en/sandboxing) for the installed version. The candidate includes Bash and PowerShell command rules. Bash sandboxing requires macOS, Linux or WSL2. On native Windows, validate file and command permissions separately. Start the agent in the intended project directory and review settings from all active scopes before applying a candidate.
+
+Codex plan/apply probes startup of the proposed restriction class using a disposable no-op sandbox with the existing backend and managed configuration. A compatible sandbox setup is required for installation. The candidate selects a permission profile and inherits the existing approval policy; review the effective policy and compatibility with any legacy sandbox settings before activation. For an explicit probe without setup, use `sh scripts/check-guardrails.sh --probe-capabilities` or `powershell -NoProfile -File scripts/check-guardrails.ps1 -ProbeCapabilities`. Review [Codex command rules](https://developers.openai.com/codex/rules): the supplied prefix rules concern requests to run outside the sandbox, and only match their specified argument prefixes.
+
+Antigravity returns a read-only operator plan. Use the native project permission UI/CLI to propose selective file Deny and command Ask where supported, preserving the user's preset and existing settings. Explicit rules take precedence over presets, and Turbo disables terminal sandboxing. Review direct file and terminal controls separately using the [Antigravity permission documentation](https://antigravity.google/docs/permissions/). For manual or operator-assisted changes, show the user a minimal proposed change and obtain approval.
+
+The optional `scripts/guardrails/pre-push` protects main/master from rewrites and deletion in its active local hook chain. Have the agent inspect the hook location, review existing hooks and propose integration with user approval. Preserve the chain and verify with a disposable local bare repository. Hosted branch rules provide independent protection.
+
+Test normal and restricted actions with synthetic files and temporary repositories. Record the capability, matching configuration and observed runtime outcome separately. Review legitimate sample-file exceptions such as .env.example with the user. Keep secrets and approval tokens out of committed plan data.

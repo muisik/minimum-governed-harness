@@ -1,0 +1,5 @@
+# These prefix rules govern escalation, not every invocation inside the sandbox.
+prefix_rule(pattern=["git", "push", ["--force", "--force-with-lease", "-f"]], decision="forbidden", justification="History rewrite requires separately authorized repository maintenance.")
+prefix_rule(pattern=["git", "push"], decision="prompt", justification="Review remote mutation.")
+prefix_rule(pattern=["git", "reset"], decision="prompt", justification="Review destructive changes and recovery.")
+prefix_rule(pattern=["rm"], decision="prompt", justification="Review scope and recoverability.")

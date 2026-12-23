@@ -1,0 +1,10 @@
+In Antigravity, review project-scoped permission settings or the CLI /permissions Project scope where available.
+Preserve the user's permission preset, including Turbo; Turbo disables terminal sandboxing. Review supported native sandbox capability separately.
+Add read_file and write_file deny rules for absolute paths of identified sensitive files; do not open the files.
+Use project command Ask rules for remote mutations and destructive operations (for example command(git push) and command(git reset)); deny matched force-push forms where supported. Check the installed surface's rule syntax and matching behavior.
+Explicit rules are evaluated Deny > Ask > Allow. Test file-tool restrictions and terminal access independently; a file rule alone does not establish terminal isolation.
+Review any existing hooks and protect the configuration outside the agent's own write authority.
+Review existing grants and command rule scope; never remove stricter settings or alter Global settings silently.
+Confirm sandbox and permissions using safe canaries, then retest after a new trusted session.
+Show the user a minimal native permission plan and obtain approval for project-scoped changes. Preserve existing settings.
+If a canary reaches a path intended to be denied, report the observed protection state and review applicable native permissions, local Git controls and agent guidance.

@@ -2,6 +2,12 @@
 
 All notable changes to ContextRail are documented here.
 
+## 1.7.0
+
+- Compacted recurring agent instructions while preserving the memory, governance, security and verification contract.
+- Added explicit context-budget and capability-based model selection guidance, portable execution briefs, and evidence-driven escalation for stalled work.
+- Added optional OS-native read-only context footprint measurement for exact Notes records, with cross-platform fixtures and provider usage benchmark guidance.
+
 ## 1.6.0
 
 - Added native-first guardrail discovery and project-specific security setup recommendations for coding agents.

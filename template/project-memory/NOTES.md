@@ -8,6 +8,8 @@ Accepted decisions should also identify where the resulting current truth is ref
 
 When useful, an open task detail may include its governing invariant, external handoff references, acceptance detail, and code or test boundaries that cannot safely carry native comments.
 
+For a bounded model/session handoff, include the exact task ID, expected outcome, relevant record IDs, allowed scope, decided behavior and constraints, acceptance, verification, and stop conditions. When resuming stalled work preserve the last recoverable state, attempted hypotheses, observed results and unresolved decision. Reuse this task record rather than duplicating a work brief or raw logs.
+
 Material agent-made technical decisions that constrain future work should preserve durable rationale here when the user did not already make that choice and the agent had authority to decide it. Record enough context to explain why the choice was made and which material constraints or tradeoffs shaped it. Do not create durable records for trivial local implementation choices.
 
 Deliberate technical debt should state what was deferred, why it was deferred, its consequence or risk, and a concrete repayment trigger or condition. Avoid anonymous TODOs whose rationale and exit condition will be lost.

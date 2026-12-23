@@ -212,3 +212,11 @@ Add one only when a separate owner, security boundary, lifecycle, independent re
 ## Agent-independent security baseline
 
 Security policy is canonical in the shared operating guide, with native configuration candidates and operator-assisted setup. The implementing agent reports capability, configuration and observed runtime evidence. Human approval, OS sandbox/ACL and repository rules provide enforcement within their respective scopes. The read-only audit supports adoption and security-control changes. Routine memory validation remains focused on its existing contract. Explicit required protection fails when independent evidence is absent. Existing configurations, hooks, and trust decisions remain user-controlled.
+
+## Context and model efficiency
+
+The existing memory roles support bounded session bootstrap and provider-independent work transfer. Load exact related records and relevant source evidence; avoid repeating unchanged context or returning entire logs when an excerpt resolves the question. Keep the guide and System concise without discarding governing invariants.
+
+Capability-based model selection follows the existing delegation boundary. Economic execution is appropriate for established behavior with bounded scope and verifiable outcomes. A capable primary owner retains decisions, material risk, final integration and independent review. A portable brief includes the task ID, accepted decisions, scope, constraints, acceptance, evidence and stop conditions. Escalation preserves the last recoverable state and failed-attempt evidence when further progress needs judgment; repeat attempts require a new evidence-backed hypothesis. Two distinct unsuccessful attempts without meaningful progress are the default stop point for the same failure, subject to project-specific policy.
+
+The optional context footprint report gives a deterministic comparison of text bytes for bootstrap plus selected Notes against full memory. It neither routes models nor establishes billed token savings. Use native provider metrics and equivalent verified outcomes for actual usage comparisons; see the [measurement procedure](ADOPTION.md#context-efficiency-and-measurement).

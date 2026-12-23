@@ -187,3 +187,38 @@ Antigravity returns a read-only operator plan. Use the native project permission
 The optional `scripts/guardrails/pre-push` protects main/master from rewrites and deletion in its active local hook chain. Have the agent inspect the hook location, review existing hooks and propose integration with user approval. Preserve the chain and verify with a disposable local bare repository. Hosted branch rules provide independent protection.
 
 Test normal and restricted actions with synthetic files and temporary repositories. Record the capability, matching configuration and observed runtime outcome separately. Review legitimate sample-file exceptions such as .env.example with the user. Keep secrets and approval tokens out of committed plan data.
+
+## Context efficiency and measurement
+
+Use the bounded System and Board first, then only the selected task's exact Notes IDs. Reuse current tool evidence, retrieve errors and relevant source in targeted excerpts, and expand when correctness requires it. Keep project-maintained instructions compact and retain durable rationale in the existing records.
+
+For cross-session/model execution, prepare the task's compact brief in Notes or the native handoff: outcome, scope and relevant exact IDs, decided behavior/invariants, acceptance, verification, stop conditions and current recoverable state when resuming. The operator controls model selection; a cheaper model is appropriate when the work is sufficiently bounded and decided. Escalate conflicting requirements, material risk or two distinct unsuccessful attempts on the same failure without meaningful progress; return the observed evidence and next decision to capable ownership. Project-specific retry limits can override this default.
+
+Run the optional local context footprint report from the project root. Replace the example IDs with the selected task and the relevant records, or omit the records argument to measure bootstrap alone.
+
+```sh
+sh scripts/measure-context.sh --records TASK-0001,DEC-0001
+```
+
+```powershell
+powershell -NoProfile -File scripts/measure-context.ps1 -Records TASK-0001,DEC-0001
+```
+
+The report counts UTF-8 bytes using one LF per logical line, with BOM and CRLF normalized. Bootstrap includes `AGENTS.md`, `SYSTEM.md` and `BOARD.md`. Targeted context adds exact selected Notes sections; the full-context baseline adds all of Notes and History instead. Duplicate requested IDs count once; missing or ambiguous IDs fail. The report prints sizes and IDs only for errors, and runs separately from canonical validation. Additional instruction files, handoffs, retrieved code, conversation and tool outputs fall outside this baseline.
+
+### Benchmark actual model usage
+
+As an initial reproducible footprint benchmark, the ContextRail development repository's two always-retrieved sources were compacted between the v1.6.0 tag and the 1.7.0 candidate. File sizes below are UTF-8 bytes from the source checkout (LF line endings, excluding other inputs).
+
+| Source | v1.6.0 | 1.7.0 candidate | Reduction |
+|---|---:|---:|---:|
+| Canonical `template/AGENTS.md` | 27,596 | 15,925 | 42.3% |
+| Development `project-memory/SYSTEM.md` | 18,196 | 9,908 | 45.5% |
+| Combined | 45,792 | 25,833 | 43.6% |
+
+This benchmark compares recurring source text, with native token/cost experiments defined below.
+
+1. Choose repeatable tasks with fixed initial repository states and equivalent acceptance tests. Compare full-memory retrieval and bounded retrieval using the same model first.
+2. Run each scenario in a fresh comparable session. Record provider-reported input, cached input (if available), output tokens, actual billed cost or usage-limit impact, elapsed time and retries. Keep missing metrics unknown.
+3. Run the same verification and independent review in both cases. Count corrective work and failed attempts in the totals. Evaluate capability-based model changes as a separate experiment with equivalent task outcomes.
+4. Report measured footprint separately from observed model usage. A byte reduction provides a reproducible text-size comparison; token and cost savings depend on the provider tokenizer, caching, retrieved code and execution behavior.

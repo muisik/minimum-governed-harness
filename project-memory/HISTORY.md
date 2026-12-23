@@ -113,3 +113,59 @@ ContextRail records and instructs these semantic guardrails but does not prove b
 - Outcome: Updated the public README from the stale v1.4.0 overview to current v1.5.1 behavior, including closed-task lifecycle compaction, durable rationale and technical-debt traceability, proven recoverability before destructive change, expanded validation limits, safety-documentation links, and the 1.5.0/1.5.1 evolution summary. Clarified that `muisik/contextrail-template` intentionally remains README-free because it is the clean byte-equivalent mirror of canonical `template/`.
 - Remaining boundary: The published template repository intentionally does not carry a repository README; public product/adoption documentation remains in `minimum-governed-harness`.
 
+## TASK-0012 — Add native-first security baseline
+- Status: completed
+- Related: DEC-0011, DEC-0012
+- Completed: 2026-12-23
+- Evidence: PR #17 and validation runs `51444486522`, `51444552599`, `51444768739` passed. Release run `51444941101` passed and published `v1.6.0`; the mirror Git tree equals canonical source.
+- Outcome: Released native-first security governance, reviewed native setup plans, optional Git protection and regression coverage, with capability/configuration/runtime boundaries preserved.
+
+### Scope
+
+User approved the 1.6.0 governance baseline with dependency-free sh/PowerShell discovery, Claude Code/Codex candidate configuration, Antigravity operator guidance, agent-assisted fallback and optional local Git protection. Report capability/configuration/runtime separately. New file creation requires a human-reviewed plan. Preserve existing configuration and presets. Keep the normal canonical memory validator focused on memory and trace integrity.
+
+### Verification boundary
+
+Earlier cloud verification could not run live agents or Windows PowerShell. Local Windows verification demonstrated passing canonical tests and a Codex deny-read capability limit. User clarified that unsupported native controls are platform compatibility results, with review and fallback required rather than a mandatory sandbox installation. Do not claim unobserved enforcement. Release remains a user decision.
+
+Windows local validation exposed a plan identity defect: decoding UTF-8 with BOM and shell command substitution could normalize candidate bytes while installation copied the original bytes. Include candidate file digests in the reviewed plan and install only the approved bytes (PowerShell captures the bytes; POSIX verifies the staged copy before linking). This does not provide an independent approval or filesystem authority.
+
+
+### Local implementation evidence
+
+- OS-native audit and explicit plan/apply candidate scripts; byte comparison never asserts live verification, existing config is preserved, linked paths are refused.
+- Native candidate assets for Claude Code/Codex, Codex capability-gated plan/apply and a read-only Antigravity permission operator plan. Explicit require remains fail-closed.
+- Actual local Git pre-push guard for main/master ancestry and deletion; user must explicitly integrate it with existing hooks; external server branch rules remain authoritative.
+- Distribution scripts omit development-specific task markers so clean user-project template validation remains valid; principal development tests carry the governing task pointer.
+- User decided to remove the distributed Antigravity workspace hook implementation and its loader configurations from 1.6.0. The earlier Turbo canaries and independent hash/ref checks demonstrated the limits of the candidate in that runtime. Preserve historical evidence; the final release uses the native permission operator plan.
+- User approved an explicit audit at adoption/security-control changes to keep routine validator output compact. Sensitive trace path exclusions and explicit require behavior remain.
+
+### Observed local verification, 2026-12-23
+
+- 23 POSIX/Linux guardrail scenarios passed, including six actual local Git push cases (branch creation, fast-forward, force rewrite, force-with-lease rewrite, deletion, feature push).
+- Linux clean template, development repo and valid trace fixture exited 0; invalid fixture exited 1; lifecycle strict fixture exited 2 with TASK-0200 warning and no TASK-0201 warning; team coordination emitted expected two advisories.
+- Earlier cloud verification ran the macOS wrapper on Linux; local Windows verification later exercised the PowerShell suite.
+- JSON/TOML candidate syntax and CI YAML parsed in development tooling (not a distributed dependency).
+- Codex 0.172.0-alpha.2: positive normal-file sandbox probe exited 1 with bwrap NETLINK_ROUTE permission failure; no actual deny proof. Claude Code and Antigravity binaries unavailable. No live model calls, no real remote push, no trust or global policy modifications.
+- Required-guardrails mode deliberately fails closed while independent verification evidence is absent. 1.6.0 release readiness requires final local regressions, OS CI validation, version/parity preparation and user approval.
+
+### Final simplified candidate verification
+
+- Windows PowerShell 5.1 and pwsh 7.7 canonical assertions passed, including strict clean roots/fixtures, invalid/lifecycle findings, coordination and explicit require exit 2. PowerShell guardrail suite: 18/18. Routine validation produced no guardrail inventory.
+- Git Bash on Windows: complete suite exited 0 in default and native-strict modes, 26 executed scenarios passed and one native symlink fixture was explicitly skipped because the host lacks link creation capability. Linux/macOS still require the real symlink fixture. Windows junction checks passed separately. Six actual local bare Git hook tests passed. Linux/macOS wrapper assertions passed on Git Bash; true OS CI remains pending.
+- Codex 0.180.0-alpha.5.1 on the current Windows backend reported UNSUPPORTED and returned an operator-only plan, Apply exit 2, with no config written. Antigravity App 2.43.0.0 produced a read-only operator plan, Apply exit 2, with no .agents files written.
+- That local release preparation set the template marker and changelog to 1.6.0. No mirror synchronization or publication occurred.
+
+### Final release review
+
+- A locked Windows settings file previously interrupted the read-only audit and plan. Treat comparison failures as unverified, preserve existing bytes and continue discovery. Both OS implementations now surface a Claude local override even when the shared candidate matches. Regression fixtures cover locked config and native Windows junctions.
+- Sensitive trace exclusions are case-insensitive across POSIX and PowerShell; native Windows junctions are skipped by the trace scanner. Verified with uppercase dummy files and a linked source outside the fixture project.
+- Reviewed current official Claude Code, Codex and Antigravity permission documentation. The Claude candidate includes documented Bash and PowerShell command rules and reports the native Windows sandbox limitation. Codex inherits the user's approval policy rather than imposing on-request; the candidate remains subject to compatible native isolation and effective-settings review. Antigravity stays operator-assisted, with explicit permission precedence and the Turbo sandbox boundary documented.
+- Fresh root-checkout tests: PowerShell 21/21, Git Bash 27 passed plus one native symlink capability skip; six local Git push cases passed. Windows and shell canonical assertions passed for the clean template, repository, valid trace, invalid trace, lifecycle compaction and coordination. The real Codex execpolicy evaluator matched the force-push forbidden rule and normal push prompt rule; git status matched neither. The installed Windows Codex backend still reports deny-read unsupported, so its native candidate is not activated.
+- Source version, changelog and README now agree. A local Git-tree ZIP round trip verified 30 byte-identical template files, the version marker, executable pre-push mode in the Git tree, and strict validation of the extracted template. The release workflow runs the guardrail regression suite before synchronizing the published mirror. Native Linux/macOS and hosted CI, mirror synchronization and publication were subsequently verified as recorded below.
+
+### Published release evidence
+
+- Pull request #17 merged as `0a1448dc8271c0e05f2b0e75c13dbb8093afcc4c` after all four jobs passed in runs `51444486522` and `51444552599`. Main run `51444768739` passed all four jobs.
+- Release run `51444941101` passed every step, including regression tests, fresh mirror clone, ZIP round trip, official release creation and asset verification. GitHub Release `v1.6.0` contains the ZIP, checksum and manifest. The published mirror commit `129d0a135a48e04af91667666119e9b024561921` has the identical Git tree `82bbc12d2cbcc536534ed194358cb5bed6021873` and declares `1.6.0`.
+- Remaining boundary: Native runtime enforcement remains subject to operator settings, trust and independent verification.

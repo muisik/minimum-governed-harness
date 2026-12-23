@@ -14,6 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Guardrail regression fixtures
         run: sh tests/test-guardrails.sh
+      - name: Context footprint regression fixtures
+        run: sh tests/test-context-budget.sh
       - name: Validate clean template
         run: sh template/scripts/validate-linux.sh --root template --strict
       - name: Validate ContextRail repository memory
@@ -65,6 +67,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Guardrail regression fixtures
         run: sh tests/test-guardrails.sh
+      - name: Context footprint regression fixtures
+        run: sh tests/test-context-budget.sh
       - name: Validate clean template
         run: sh template/scripts/validate-macos.sh --root template --strict
       - name: Validate ContextRail repository memory
@@ -117,6 +121,9 @@ jobs:
       - name: Guardrail regression fixtures
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test-guardrails.ps1
+      - name: Context footprint regression fixtures
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test-context-budget.ps1
       - name: Validate clean template
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File template\scripts\validate-windows.ps1 -Root template -Strict

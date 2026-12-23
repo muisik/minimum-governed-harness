@@ -205,17 +205,7 @@ Keep the agent within the selected task and delegated authority, and keep projec
 Keep the four-file model. Select the least costly sufficient native model for bounded, decided, objectively verifiable work; reserve ambiguity, architecture, material risk and final review for capable ownership. Stop repetitive attempts without a new hypothesis and preserve the current state and verification evidence for escalation. Measure context footprint independently of actual provider tokens and costs. Do not add automated routing or a paid runtime dependency.
 
 ## TASK-0013 — Optimize context and model handoffs
-- Status: active
+- Status: completed
 - Related: DEC-0007, DEC-0010, DEC-0013
 - Last updated: 2026-12-23
-
-### Scope and acceptance
-
-Condense recurring AGENTS/System guidance while preserving the existing governance and security contract. Add capability-based task selection, productive retry/escalation, portable work briefs, and bounded tool output. Provide a read-only OS-native measurement of bootstrap and exact selected Notes sections against a full-memory baseline. Measure the actual source footprint before and after and document how to compare provider-reported token use, cache, cost and verified outcomes on equivalent tasks. No automatic model selection, metered calls or changes to native security controls. Verify cross-platform measurement, prior guardrail suite, canonical fixtures, distribution and release CI.
-
-### Candidate verification
-
-- Source footprint against the v1.6.0 tag: canonical guide 27,596 → 15,925 UTF-8 bytes; current development System 18,196 → 9,908 bytes; combined 45,792 → 25,833 bytes (43.6% reduction). This measures recurring source text, not model usage.
-- Both footprint scripts returned identical numbers for an active-task measurement and passed normalized BOM/CRLF, exact selection, duplicate-request, and missing/ambiguous record regression assertions. Optional measurement is outside routine validation and needs no external service.
-- Windows and Git Bash canonical assertions returned 0/0/0/1/2 for template, root, valid, invalid and lifecycle fixtures. PowerShell guardrails 21/21; Git Bash 27 passed plus the existing Windows symlink capability skip; all six local Git hook cases passed. Workflow YAML parsed; 1.6 security implementation files are unchanged.
-- Actual provider usage and equivalent-model A/B execution remain separate experiments; no external paid calls were made for the footprint benchmark.
+- History: project-memory/HISTORY.md#task-0013--optimize-context-and-model-handoffs

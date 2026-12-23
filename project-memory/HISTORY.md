@@ -169,3 +169,21 @@ Windows local validation exposed a plan identity defect: decoding UTF-8 with BOM
 - Pull request #17 merged as `0a1448dc8271c0e05f2b0e75c13dbb8093afcc4c` after all four jobs passed in runs `51444486522` and `51444552599`. Main run `51444768739` passed all four jobs.
 - Release run `51444941101` passed every step, including regression tests, fresh mirror clone, ZIP round trip, official release creation and asset verification. GitHub Release `v1.6.0` contains the ZIP, checksum and manifest. The published mirror commit `129d0a135a48e04af91667666119e9b024561921` has the identical Git tree `82bbc12d2cbcc536534ed194358cb5bed6021873` and declares `1.6.0`.
 - Remaining boundary: Native runtime enforcement remains subject to operator settings, trust and independent verification.
+
+## TASK-0013 — Optimize context and model handoffs
+- Status: completed
+- Completed: 2026-12-23
+- Related: DEC-0007, DEC-0010, DEC-0013
+- Evidence: PR #18 merged as `88352ecd1f78dcbdbd6b3af8de7aaa7ce7a5b7e8` after push/PR runs `51446992183` and `51447019446` passed all four jobs. Main run `51447250507` passed all OS and template consistency checks. Release run `51447439584` passed every step and published official `v1.7.0` ZIP, checksum and manifest. Published template commit `c216f8e71c76e2ec41f1309fee718a326d06bb1e` has identical source tree `7b6566295ec1bb4755b3939617107754d5a43db5` and declares version 1.7.0.
+- Outcome: Released compact recurring context, capability-based model selection, portable execution briefs, evidence-driven escalation and optional OS-native read-only context footprint measurement. Preserved the four memory roles and verified that the 1.6.0 native guardrail and validator implementation files are unchanged.
+
+### Acceptance proof
+
+- Source footprint against the v1.6.0 tag: canonical guide 27,596 → 15,925 UTF-8 bytes; development System 18,196 → 9,908 bytes; combined 45,792 → 25,833 bytes (43.6% reduction). This measures recurring source text. The project-owned AGENTS block is preserved.
+- Both context footprint scripts produced identical results for an active-task measurement and passed normalized BOM/CRLF, exact selection, duplicate-request and missing/ambiguous record regression assertions. The report is opt-in, read-only and outside routine validation.
+- Windows and Git Bash canonical assertions returned 0/0/0/1/2 for template, root, valid, invalid and lifecycle fixtures. PowerShell guardrails 21/21; Git Bash 27 pass plus the existing Windows native symlink capability skip; six local Git push cases passed. Native Linux/macOS/Windows CI, published consistency, and the release workflow verified the new fixtures and existing contract.
+- README, adoption and governance docs document model selection, escalation, scope/evidence handoff, measurement and native usage benchmark methodology. The published template contains 32 files and has no new mandatory dependency or new memory role.
+
+### Remaining boundary
+
+The footprint benchmark reports normalized source text bytes; actual provider tokens, cache, cost and quality on equivalent tasks require observed A/B execution. No external paid model calls or automated routing were used. Model choice and enforcement remain under native/user authority.
